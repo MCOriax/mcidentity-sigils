@@ -1,0 +1,59 @@
+# The sigils of this server, each a block with its code as the key. A code holds letters, digits, _ and -.
+# For example "sigils.pride" with the value {"display_name": "Pride"}. A change counts after a restart.
+sigils: {}
+
+# Storage of the worn sigils.
+# type: sqlite (default, zero configuration local file), mysql, postgresql,
+# or mongodb. The central server does not store sigils.
+database:
+  type: sqlite
+  sqlite:
+    # File name inside the plugin data folder
+    file: "mcidentitysigils.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "mcidentitysigils"
+    username: "root"
+    password: "password"
+    # false encrypts the connection when the server can. true also refuses a server
+    # without a valid certificate for the host above; use it for a remote database.
+    ssl: false
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "mcidentitysigils"
+    username: "postgres"
+    password: "password"
+    # As for mysql.
+    ssl: false
+  mongodb:
+    uri: "mongodb://localhost:27017"
+    database: "mcidentitysigils"
+
+# -----------------------------------------------------------------------------
+#  AI agent
+# -----------------------------------------------------------------------------
+#  The API key and models this plugin's agent work runs on.
+#
+#  'token' is the API key; the other nine keys name the model for
+#  each modality: text, image, video, speech, decisions, embeddings, rerank,
+#  transcription and audio.
+#
+#  'global' uses the value MCAgents is configured with — the same key under
+#  'agents' in the settings of MCAgents — read at runtime, so the whole
+#  server shares one key and one model per modality. 'token' may instead hold
+#  an API key of this plugin's own, and any modality a model such as
+#  'openrouter/free', or '{provider}:{model}' for another provider of MCAgents.
+# -----------------------------------------------------------------------------
+agents:
+  token: global
+  text: global
+  image: global
+  video: global
+  speech: global
+  decisions: global
+  embeddings: global
+  rerank: global
+  transcription: global
+  audio: global
