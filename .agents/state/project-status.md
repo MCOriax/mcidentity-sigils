@@ -3,7 +3,7 @@ name: project-status
 description: Current state of mcidentity-sigils.
 tags:
   - agents/state
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 # Project Status

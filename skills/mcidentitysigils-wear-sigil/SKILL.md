@@ -31,8 +31,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-sigils-api:0.1.0'
-    compileOnly 'io.github.mcoriax:mcidentity-sigils-common:0.1.0'
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-api:0.2.0'
+    compileOnly 'io.github.mcoriax:mcidentity-sigils-common:0.2.0'
 }
 ```
 
