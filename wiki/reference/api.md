@@ -12,7 +12,7 @@ function may be called on any thread.
 | `setActiveSigil(uuid, code)` | Wear a sigil; no permission is checked. |
 | `clearActiveSigil(uuid)` | Take it off. |
 | `loadSession(uuid)`, `removeSession(uuid)` | Called by the plugin on join and quit. |
-| `getAgentsSettings()`, `getAgentsModel()`, `getAgentsToken()` | The `agents` settings. |
+| `getAgentsSettings()`, `getAgentsModel()`, `getAgentsToken()` | The shared `agents` settings of MCLibs. |
 
 After a change from another plugin, call `refreshDisplay(uuid)` of `MCIdentityProvider` to show the new name.
 

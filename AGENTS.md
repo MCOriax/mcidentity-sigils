@@ -18,7 +18,7 @@
 | `api/` | `Sigil`, `IMCIdentitySigilsDB`. Published. |
 | `common/` | `MCIdentitySigilsProvider` (the one API file), storage backends. Published. |
 | `tools/` | MCAgents AI tools. |
-| `bukkit/` | The plugin and the server jar. Holds `plugin.yml` and `settings.yml`. |
+| `bukkit/` | The plugin and the server jar. Holds `plugin.yml` and the setting defaults (`DefaultSettings`). |
 | `skills/` | Published skills for developers of other plugins. |
 | `wiki/` | Human documentation. |
 

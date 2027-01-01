@@ -52,7 +52,7 @@ final class MCIdentitySigilsLifecycle {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
         }
-        PluginSettings.load(plugin);
+        PluginSettings.load(plugin, DefaultSettings.YAML);
         AgentAccess agents = AgentsConfig.access(plugin);
         identity = plugin.getServer().getServicesManager().load(MCIdentityProvider.class);
         PlatformScheduler scheduler = PlatformSchedulers.create(plugin);
