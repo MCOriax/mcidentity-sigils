@@ -3,7 +3,7 @@
 ## Requirements
 
 - SpigotMC, PaperMC or Folia, Java 25.
-- MCLibs 0.14.0 or newer.
+- MCLibs 0.15.0 or newer.
 - MCIdentity 9.0.0 or newer.
 - Optional: MCAgents and MCAgentsChat for `/sigil ask` and `/sigil chat`.
 
@@ -20,7 +20,6 @@ The settings live in the database of MCLibs and are changed with `/mclibs settin
 | `sigils` | The sigils: each a block with its code as the key and `display_name` inside. A code holds up to 64 letters, digits, `_` and `-`. |
 | `database.type` | `sqlite` (default), `mysql`, `postgresql` or `mongodb`. |
 | `database.*` | The connection of the chosen backend. |
-| `agents.*` | The models and token of the AI work; `global` by default. |
 
 ## Build from source
 
