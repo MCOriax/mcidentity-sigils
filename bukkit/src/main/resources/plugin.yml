@@ -118,7 +118,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.sigil.command.settings:
-    description: Let the AI read and change the settings of MCIdentitySigils for you.
+    description: Let the AI read and change the settings of MCIdentitySigils for you, asked with /sigil ask.
     default: op
 
   mcoriax.mcidentity.sigil.command.log:
