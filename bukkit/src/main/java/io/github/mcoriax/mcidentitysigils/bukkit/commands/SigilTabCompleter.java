@@ -34,6 +34,12 @@ public final class SigilTabCompleter implements TabCompleter {
             return matching(provider.getSigils().stream().map(Sigil::code)
                 .filter(code -> Permissions.mayWear(sender, code)), args[1]);
         }
+        // Null makes the server complete player names.
+        if (args.length == 2 && args[0].equalsIgnoreCase("check") && sender.hasPermission(Permissions.CHECK_OTHERS)
+                || args.length == 2 && args[0].equalsIgnoreCase("unwear") && sender.hasPermission(Permissions.UNWEAR_OTHERS)
+                || args.length == 3 && args[0].equalsIgnoreCase("wear") && sender.hasPermission(Permissions.WEAR_OTHERS)) {
+            return null;
+        }
         return List.of();
     }
 

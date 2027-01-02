@@ -1,6 +1,6 @@
 dependencies {
     compileOnly "io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}"
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.15.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.16.0'
     // spigot-api does not expose the annotations it uses.
     compileOnly 'org.jetbrains:annotations:26.1.0'
 
