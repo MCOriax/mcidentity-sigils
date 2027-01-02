@@ -32,12 +32,12 @@ final class SigilWearing {
     }
 
     void wear(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            CHAT.error(sender, "Only a player wears a sigil.");
-            return;
-        }
         if (args.length < 2) {
             CHAT.error(sender, "Usage: /sigil wear <code>");
+            return;
+        }
+        Player player = SigilTarget.of(sender, args.length > 2 ? args[2] : null, Permissions.WEAR_OTHERS);
+        if (player == null) {
             return;
         }
         Optional<Sigil> sigil = provider.getSigils().stream()
@@ -46,36 +46,43 @@ final class SigilWearing {
             CHAT.error(sender, "There is no sigil " + args[1] + ".");
             return;
         }
-        if (!Permissions.mayWear(player, sigil.get().code())) {
+        // An operator may give a player a sigil the player could not choose.
+        if (player.equals(sender) && !Permissions.mayWear(player, sigil.get().code())) {
             CHAT.error(sender, "You may not wear that sigil.");
             return;
         }
-        finish(player, provider.setActiveSigil(player.getUniqueId(), sigil.get().code()),
-            "You wear " + sigil.get().displayName() + ".");
+        finish(sender, player, provider.setActiveSigil(player.getUniqueId(), sigil.get().code()),
+            (player.equals(sender) ? "You wear " : player.getName() + " wears ") + sigil.get().displayName() + ".");
     }
 
     void unwear(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            CHAT.error(sender, "Only a player wears a sigil.");
+        Player player = SigilTarget.of(sender, args.length > 1 ? args[1] : null, Permissions.UNWEAR_OTHERS);
+        if (player == null) {
             return;
         }
-        finish(player, provider.clearActiveSigil(player.getUniqueId()), "You wear no sigil.");
+        finish(sender, player, provider.clearActiveSigil(player.getUniqueId()),
+            (player.equals(sender) ? "You wear" : player.getName() + " wears") + " no sigil.");
     }
 
-    private void finish(Player player, CompletableFuture<Void> change, String done) {
+    private void finish(CommandSender sender, Player player, CompletableFuture<Void> change, String done) {
         change.whenComplete((nothing, error) -> {
             if (error != null) {
                 logger.log(Level.WARNING, "Could not save the sigil of " + player.getUniqueId(), error);
             } else {
                 refresh.accept(player.getUniqueId());
             }
-            scheduler.runForEntity(player, () -> {
+            Runnable answer = () -> {
                 if (error == null) {
-                    CHAT.info(player, done);
+                    CHAT.info(sender, done);
                 } else {
-                    CHAT.error(player, "Your sigil could not be saved.");
+                    CHAT.error(sender, "The sigil could not be saved.");
                 }
-            });
+            };
+            if (sender instanceof Player asker) {
+                scheduler.runForEntity(asker, answer);
+            } else {
+                answer.run();
+            }
         });
     }
 }

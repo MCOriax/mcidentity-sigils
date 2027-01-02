@@ -3,7 +3,7 @@
 ## Requirements
 
 - SpigotMC, PaperMC or Folia, Java 25.
-- MCLibs 0.15.0 or newer.
+- MCLibs 0.16.0 or newer.
 - MCIdentity 9.0.0 or newer.
 - Optional: MCAgents and MCAgentsChat for `/sigil ask` and `/sigil chat`.
 

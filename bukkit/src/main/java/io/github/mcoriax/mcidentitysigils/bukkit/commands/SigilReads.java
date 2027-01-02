@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitysigils.bukkit.commands;
 
 import io.github.mcoriax.mcidentitysigils.api.model.Sigil;
+import io.github.mcoriax.mcidentitysigils.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitysigils.common.MCIdentitySigilsProvider;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -25,12 +26,12 @@ final class SigilReads {
     }
 
     void check(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            CHAT.error(sender, "Only a player wears a sigil.");
+        Player target = SigilTarget.of(sender, args.length > 1 ? args[1] : null, Permissions.CHECK_OTHERS);
+        if (target == null) {
             return;
         }
-        String worn = provider.getActiveSigil(player.getUniqueId())
+        String worn = provider.getActiveSigil(target.getUniqueId())
             .map(code -> provider.getSigil(code).map(Sigil::displayName).orElse(code)).orElse("none");
-        CHAT.info(sender, "Your sigil: " + worn);
+        CHAT.info(sender, (target.equals(sender) ? "Your sigil: " : "Sigil of " + target.getName() + ": ") + worn);
     }
 }

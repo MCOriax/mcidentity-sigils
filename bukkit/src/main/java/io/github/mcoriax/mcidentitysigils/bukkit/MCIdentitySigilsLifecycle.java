@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitysigils.bukkit;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentTool;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
@@ -23,11 +24,13 @@ import io.github.mcoriax.mcidentitysigils.common.SigilLogEntries;
 import io.github.mcoriax.mcidentitysigils.common.db.SigilDatabases;
 import io.github.mcoriax.mcidentitysigils.tools.GetMySigilTool;
 import io.github.mcoriax.mcidentitysigils.tools.ListSigilsTool;
+import io.github.mcoriax.mcidentitysigils.tools.SigilChangeTools;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Owns the start and stop order. */
@@ -79,8 +82,11 @@ final class MCIdentitySigilsLifecycle {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             sessions.load(player.getUniqueId());
         }
-        BukkitSigilToolPort port = new BukkitSigilToolPort(plugin.getServer(), provider);
-        AgentServices.register(plugin, List.of(new GetMySigilTool(port), new ListSigilsTool(port)));
+        BukkitSigilToolPort port = new BukkitSigilToolPort(plugin.getServer(), provider, identity::refreshDisplay);
+        List<AgentTool> tools = new ArrayList<>(SigilChangeTools.all(port));
+        tools.add(new GetMySigilTool(port));
+        tools.add(new ListSigilsTool(port));
+        AgentServices.register(plugin, tools);
         plugin.getServer().getServicesManager().register(
             MCIdentitySigilsProvider.class, provider, plugin, ServicePriority.Normal);
     }

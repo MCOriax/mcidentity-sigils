@@ -7,12 +7,12 @@ commands:
     # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
     usage: /sigil help
     # Any one of them is enough. The server hides the command from a player who has none.
-    permission: mcoriax.mcidentity.sigil.command.help;mcoriax.mcidentity.sigil.command.list;mcoriax.mcidentity.sigil.command.check;mcoriax.mcidentity.sigil.command.wear;mcoriax.mcidentity.sigil.command.unwear;mcoriax.mcidentity.sigil.command.version;mcoriax.mcidentity.sigil.command.ask;mcoriax.mcidentity.sigil.command.chat;mcoriax.mcidentity.sigil.command.log
+    permission: mcoriax.mcidentity.sigil.command.help;mcoriax.mcidentity.sigil.command.list;mcoriax.mcidentity.sigil.command.check;mcoriax.mcidentity.sigil.command.wear;mcoriax.mcidentity.sigil.command.unwear;mcoriax.mcidentity.sigil.command.check.others;mcoriax.mcidentity.sigil.command.wear.others;mcoriax.mcidentity.sigil.command.unwear.others;mcoriax.mcidentity.sigil.command.version;mcoriax.mcidentity.sigil.command.ask;mcoriax.mcidentity.sigil.command.chat;mcoriax.mcidentity.sigil.command.log
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
 website: https://github.com/MCOriax/mcidentity-sigils
-description: A sigil add-on of MCIdentity for SpigotMC, PaperMC and Folia
+description: Sigils for MCIdentity, a tag shown before a player's name. Players list, wear and take off a sigil; operators see and set the sigil of other players.
 depend:
   - MCLibs
   - MCIdentity
@@ -28,12 +28,26 @@ permissions:
     children:
       mcoriax.mcidentity.sigil.tool.get_my_sigil: true
       mcoriax.mcidentity.sigil.tool.list_sigils: true
+      mcoriax.mcidentity.sigil.tool.wear_sigil: true
+      mcoriax.mcidentity.sigil.tool.unwear_sigil: true
   mcoriax.mcidentity.sigil.tool.get_my_sigil:
     description: Let the AI read your sigil.
     default: true
   mcoriax.mcidentity.sigil.tool.list_sigils:
     description: Let the AI list the sigils.
     default: true
+  mcoriax.mcidentity.sigil.tool.wear_sigil:
+    description: Let the AI make you wear a sigil.
+    default: true
+  mcoriax.mcidentity.sigil.tool.unwear_sigil:
+    description: Let the AI take off your sigil.
+    default: true
+  mcoriax.mcidentity.sigil.tool.set_player_sigil:
+    description: Let the AI set or clear the sigil of a player.
+    default: op
+  mcoriax.mcidentity.sigil.tool.get_player_sigil:
+    description: Let the AI read the sigil of another player.
+    default: op
   mcoriax.mcidentity.sigil.wear.*:
     description: Wear every sigil. Revoke it and grant mcoriax.mcidentity.sigil.wear.<code> to limit which sigils a player may wear
     default: true
@@ -48,6 +62,11 @@ permissions:
       mcoriax.mcidentity.sigil.command.check: true
       mcoriax.mcidentity.sigil.command.wear: true
       mcoriax.mcidentity.sigil.command.unwear: true
+      mcoriax.mcidentity.sigil.command.check.others: true
+      mcoriax.mcidentity.sigil.command.wear.others: true
+      mcoriax.mcidentity.sigil.command.unwear.others: true
+      mcoriax.mcidentity.sigil.tool.set_player_sigil: true
+      mcoriax.mcidentity.sigil.tool.get_player_sigil: true
       mcoriax.mcidentity.sigil.command.version: true
       mcoriax.mcidentity.sigil.command.ask: true
       mcoriax.mcidentity.sigil.command.chat: true
@@ -74,6 +93,18 @@ permissions:
     description: Take off your sigil with /sigil unwear
     default: true
 
+  mcoriax.mcidentity.sigil.command.check.others:
+    description: Show the sigil of another player with /sigil check <player>
+    default: op
+
+  mcoriax.mcidentity.sigil.command.wear.others:
+    description: Give another player a sigil with /sigil wear <code> <player>
+    default: op
+
+  mcoriax.mcidentity.sigil.command.unwear.others:
+    description: Take off the sigil of another player with /sigil unwear <player>
+    default: op
+
   mcoriax.mcidentity.sigil.command.version:
     description: Check for a newer version with /sigil version check
     default: op
@@ -87,7 +118,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.sigil.command.settings:
-    description: Let the AI read and change the settings of MCIdentitySigils for you.
+    description: Let the AI read and change the settings of MCIdentitySigils for you, asked with /sigil ask.
     default: op
 
   mcoriax.mcidentity.sigil.command.log:
